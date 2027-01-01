@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Orbitron, Rajdhani } from "next/font/google";
 import "./globals.css";
 import { AnimationProvider } from "@/contexts/AnimationContext";
 import SessionWrapper from "@/components/SessionWrapper";
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -57,6 +58,7 @@ export default function RootLayout({
             {children}
           </AnimationProvider>
         </SessionWrapper>
+        <Analytics />
       </body>
     </html>
   );
