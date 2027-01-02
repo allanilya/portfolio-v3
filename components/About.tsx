@@ -65,16 +65,23 @@ export default function About() {
     new Image().src = '/hitmarker.svg';
 
     let cancelled = false;
-    const ctx = new AudioContext();
-    audioCtxRef.current = ctx;
     fetch('/hitmarker.mp3')
       .then((res) => res.arrayBuffer())
-      .then((data) => ctx.decodeAudioData(data))
+      .then((data) => new OfflineAudioContext(1, 1, 44100).decodeAudioData(data))
       .then((buffer) => { if (!cancelled) hitSoundRef.current = buffer; })
       .catch((err) => { if (!cancelled) console.warn('Hitmarker sound failed to load', err); });
+
+    // A context can stay silent after a tab switch, so drop it and let the next click open a new one
+    const closeAudio = () => {
+      audioCtxRef.current?.close().catch(() => {});
+      audioCtxRef.current = null;
+    };
+    const handleVisibility = () => { if (document.hidden) closeAudio(); };
+    document.addEventListener('visibilitychange', handleVisibility);
     return () => {
       cancelled = true;
-      ctx.close();
+      document.removeEventListener('visibilitychange', handleVisibility);
+      closeAudio();
     };
   }, []);
 
@@ -82,8 +89,7 @@ export default function About() {
     const id = nextHitIdRef.current++;
     setHits((prev) => [...prev, { id, x, y }]);
 
-    const ctx = audioCtxRef.current;
-    if (!ctx) return;
+    const ctx = (audioCtxRef.current ??= new AudioContext());
     // Browsers keep audio suspended until resumed from a user gesture
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
     if (!hitSoundRef.current) return;
@@ -203,7 +209,7 @@ export default function About() {
           {/* Profile Picture */}
           <motion.div
             ref={imgContainerRef}
-            className="relative w-[85vw] max-w-sm md:w-80 aspect-square flex-shrink-0 overflow-hidden rounded-2xl"
+            className="relative w-[85vw] max-w-sm md:w-80 aspect-square flex-shrink-0 overflow-hidden rounded-2xl select-none [-webkit-tap-highlight-color:transparent]"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -256,6 +262,7 @@ export default function About() {
       {/* Flying boomerang — always mounted, visibility toggled via DOM */}
       <div
         ref={flyingDivRef}
+        className="select-none [-webkit-tap-highlight-color:transparent]"
         onClick={handlePicClick}
         style={{
           visibility: 'hidden',
@@ -287,6 +294,7 @@ export default function About() {
           src="/hitmarker.svg"
           alt=""
           data-hitmarker
+          className="select-none"
           initial={{ opacity: 1, scale: 1.3 }}
           animate={{ opacity: [1, 1, 0], scale: [1.3, 1, 1] }}
           transition={{ duration: 0.3, times: [0, 0.3, 1] }}
