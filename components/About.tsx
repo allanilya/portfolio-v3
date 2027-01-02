@@ -89,7 +89,10 @@ export default function About() {
     const id = nextHitIdRef.current++;
     setHits((prev) => [...prev, { id, x, y }]);
 
-    const ctx = (audioCtxRef.current ??= new AudioContext());
+    if (!audioCtxRef.current || audioCtxRef.current.state === 'closed') {
+      audioCtxRef.current = new AudioContext();
+    }
+    const ctx = audioCtxRef.current;
     // Browsers keep audio suspended until resumed from a user gesture
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
     if (!hitSoundRef.current) return;
