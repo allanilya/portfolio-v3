@@ -25,6 +25,7 @@ import { useAnimation } from '@/contexts/AnimationContext';
 
 const SPEED = 0.5;  // seconds for one leg (outbound)
 const MAX_T = 0.5;  // bezier turnaround point (farthest from origin)
+const HITMARKER_SIZE = 60;
 
 function getPathPos(t: number, isMobileVal: boolean) {
   // Cubic bezier P0=(0,0), P3=(0,0) — farthest at t=0.5
@@ -53,6 +54,44 @@ export default function About() {
   const imgContainerRef = useRef<HTMLDivElement>(null);
   const flyingDivRef = useRef<HTMLDivElement>(null);
   const isFlyingRef = useRef(false);
+
+  const [hits, setHits] = useState<{ id: number; x: number; y: number }[]>([]);
+  const nextHitIdRef = useRef(0);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const hitSoundRef = useRef<AudioBuffer | null>(null);
+
+  useEffect(() => {
+    // Without preloading, the first marker can fade out before its image arrives
+    new Image().src = '/hitmarker.svg';
+
+    let cancelled = false;
+    const ctx = new AudioContext();
+    audioCtxRef.current = ctx;
+    fetch('/hitmarker.mp3')
+      .then((res) => res.arrayBuffer())
+      .then((data) => ctx.decodeAudioData(data))
+      .then((buffer) => { if (!cancelled) hitSoundRef.current = buffer; })
+      .catch((err) => { if (!cancelled) console.warn('Hitmarker sound failed to load', err); });
+    return () => {
+      cancelled = true;
+      ctx.close();
+    };
+  }, []);
+
+  const spawnHitmarker = useCallback((x: number, y: number) => {
+    const id = nextHitIdRef.current++;
+    setHits((prev) => [...prev, { id, x, y }]);
+
+    const ctx = audioCtxRef.current;
+    if (!ctx) return;
+    // Browsers keep audio suspended until resumed from a user gesture
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
+    if (!hitSoundRef.current) return;
+    const source = ctx.createBufferSource();
+    source.buffer = hitSoundRef.current;
+    source.connect(ctx.destination);
+    source.start();
+  }, []);
 
   useEffect(() => {
     const check = () => {
@@ -113,7 +152,8 @@ export default function About() {
     return () => { if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current); };
   }, []);
 
-  const handlePicClick = useCallback(() => {
+  const handlePicClick = useCallback((e: React.MouseEvent) => {
+    spawnHitmarker(e.clientX, e.clientY);
     if (!isFlyingRef.current) {
       if (!imgContainerRef.current) return;
       const rect = imgContainerRef.current.getBoundingClientRect();
@@ -135,7 +175,7 @@ export default function About() {
     } else {
       directionRef.current *= -1;
     }
-  }, [animate]);
+  }, [animate, spawnHitmarker]);
 
   return (
     <section
@@ -189,7 +229,7 @@ export default function About() {
           {/* Content Card */}
           <div className="px-6 text-center" style={{ fontFamily: 'Inter, sans-serif' }}>
             <motion.p
-              className="text-base md:text-xl text-gray-600 leading-relaxed mb-4"
+              className="text-base md:text-xl text-black leading-relaxed mb-4"
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.5 }}
@@ -240,6 +280,29 @@ export default function About() {
           style={{ width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }}
         />
       </div>
+
+      {hits.map((hit) => (
+        <motion.img
+          key={hit.id}
+          src="/hitmarker.svg"
+          alt=""
+          data-hitmarker
+          initial={{ opacity: 1, scale: 1.3 }}
+          animate={{ opacity: [1, 1, 0], scale: [1.3, 1, 1] }}
+          transition={{ duration: 0.3, times: [0, 0.3, 1] }}
+          onAnimationComplete={() => setHits((prev) => prev.filter((h) => h.id !== hit.id))}
+          style={{
+            position: 'fixed',
+            left: hit.x - HITMARKER_SIZE / 2,
+            top: hit.y - HITMARKER_SIZE / 2,
+            width: HITMARKER_SIZE,
+            height: HITMARKER_SIZE,
+            maxWidth: 'none',
+            zIndex: 10000,
+            pointerEvents: 'none',
+          }}
+        />
+      ))}
     </section>
   );
 }
