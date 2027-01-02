@@ -461,62 +461,7 @@ export default function Hero() {
           ))}
         </motion.p>
 
-        {/* Social Links */}
-        <motion.div
-          className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-8 px-4 w-full max-w-md mx-auto"
-          initial="initial"
-          animate={phase}
-          transition={{ staggerChildren: isSkipped ? 0 : 0.45, delayChildren: isSkipped ? 0 : 3.0 }}
-        >
-          <motion.a
-            href="https://linkedin.com/in/allanily"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 px-6 py-3 bg-blue-600/40 border-2 text-blue-400 rounded-full hover:bg-blue-500/10 transition-all text-sm sm:text-base"
-            style={{
-              fontFamily: 'Orbitron, monospace',
-              borderColor: '#0A66C2',
-              boxShadow: '0 0 10px rgba(10, 102, 194, 0.5), 0 0 20px rgba(10, 102, 194, 0.3), inset 0 0 10px rgba(10, 102, 194, 0.1)',
-              textShadow: '0 0 8px rgba(10, 102, 194, 0.8), 0 0 15px rgba(10, 102, 194, 0.5)'
-            }}
-            variants={buttonVariants}
-          >
-            <LucideLinkedin className="w-4 h-4 sm:w-5 sm:h-5" style={{ filter: 'drop-shadow(0 0 4px rgba(10, 102, 194, 0.8)) drop-shadow(0 0 8px rgba(10, 102, 194, 0.5))' }} />
-            LinkedIn
-          </motion.a>
-          <motion.a
-            href="https://github.com/allanilya"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 px-6 py-3 bg-gray-300/40 border-2 text-gray-300 rounded-full hover:bg-gray-500/10 transition-all text-sm sm:text-base"
-            style={{
-              fontFamily: 'Orbitron, monospace',
-              borderColor: '#9CA3AF',
-              boxShadow: '0 0 10px rgba(156, 163, 175, 0.5), 0 0 20px rgba(156, 163, 175, 0.3), inset 0 0 10px rgba(156, 163, 175, 0.1)',
-              textShadow: '0 0 8px rgba(200, 200, 200, 0.8), 0 0 15px rgba(156, 163, 175, 0.5)'
-            }}
-            variants={buttonVariants}
-          >
-            <LucideGithub className="w-4 h-4 sm:w-5 sm:h-5" style={{ filter: 'drop-shadow(0 0 4px rgba(200, 200, 200, 0.8)) drop-shadow(0 0 8px rgba(156, 163, 175, 0.5))' }} />
-            GitHub
-          </motion.a>
-          <motion.a
-            href="/Allan Resume Portfolio.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 px-6 py-3 bg-green-400/40 border-2 text-green-400 rounded-full hover:bg-green-500/10 transition-all text-sm sm:text-base"
-            style={{
-              fontFamily: 'Orbitron, monospace',
-              borderColor: '#10B981',
-              boxShadow: '0 0 10px rgba(16, 185, 129, 0.5), 0 0 20px rgba(16, 185, 129, 0.3), inset 0 0 10px rgba(16, 185, 129, 0.1)',
-              textShadow: '0 0 8px rgba(16, 185, 129, 0.8), 0 0 15px rgba(16, 185, 129, 0.5)'
-            }}
-            variants={buttonVariants}
-          >
-            <FileText className="w-4 h-4 sm:w-5 sm:h-5" style={{ filter: 'drop-shadow(0 0 4px rgba(16, 185, 129, 0.8)) drop-shadow(0 0 8px rgba(16, 185, 129, 0.5))' }} />
-            Resume
-          </motion.a>
-        </motion.div>
+
 
         {/* Scroll indicator */}
         <motion.div
