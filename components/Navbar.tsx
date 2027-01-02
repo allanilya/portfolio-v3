@@ -59,10 +59,6 @@ export default function Navbar() {
   // Navigation items - add or remove sections here
   const navItems = [
     { name: 'About Me', href: '#about' },
-    { name: 'Technical Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Certifications', href: '#certifications' },
-    { name: 'Publications', href: '#publications' },
   ];
 
   /**

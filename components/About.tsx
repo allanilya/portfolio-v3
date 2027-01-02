@@ -144,11 +144,26 @@ export default function About() {
     >
       <div className="max-w-6xl mx-auto">
         {/* Profile Picture + Content Layout */}
-        <div className="flex flex-col md:flex-row md:flex-wrap gap-6 md:gap-8 items-center md:items-start">
-          {/* Profile Picture - Aligns with body text start on desktop */}
+        <div className="flex flex-col gap-6 items-center">
+          {/* Section Heading */}
+           <motion.h2
+            className="text-3xl md:text-4xl font-bold text-center text-cyan-400 mb-0 w-full"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, delay: isMobile ? 0.4 : 0 }}
+            style={{
+              fontFamily: 'Orbitron, monospace',
+              textShadow: "0 0 2px rgba(0, 255, 255, 0.8), 0 0 70px rgba(0, 255, 255, 0.5), 0 0 20px rgba(0, 255, 255, 0.3)"
+            }}
+          >
+            About Me
+          </motion.h2>
+
+          {/* Profile Picture */}
           <motion.div
             ref={imgContainerRef}
-            className="relative w-[85vw] max-w-sm md:w-80 aspect-square flex-shrink-0 overflow-hidden rounded-2xl order-1 md:order-2 md:self-start"
+            className="relative w-[85vw] max-w-sm md:w-80 aspect-square flex-shrink-0 overflow-hidden rounded-2xl"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -171,25 +186,10 @@ export default function About() {
             />
           </motion.div>
 
-          {/* Section Heading - Below profile pic on mobile, above on desktop */}
-          <motion.h2
-            className="text-3xl md:text-4xl font-bold text-center text-cyan-400 mb-0 md:mb-0 w-full md:basis-full order-2 md:order-1"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, delay: isMobile ? 0.4 : 0 }}
-            style={{
-              fontFamily: 'Orbitron, monospace',
-              textShadow: "0 0 2px rgba(0, 255, 255, 0.8), 0 0 70px rgba(0, 255, 255, 0.5), 0 0 20px rgba(0, 255, 255, 0.3)"
-            }}
-          >
-            About Me
-          </motion.h2>
-
           {/* Content Card */}
-          <div className="p-6 md:pt-0 pb-0 md:pb-0 md:px-6 flex-1 order-3" style={{ fontFamily: 'Inter, sans-serif' }}>
+          <div className="px-6 text-center" style={{ fontFamily: 'Inter, sans-serif' }}>
             <motion.p
-              className="text-base md:text-xl text-gray-300 leading-relaxed mb-4"
+              className="text-base md:text-xl text-gray-600 leading-relaxed mb-4"
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.5 }}
@@ -197,34 +197,17 @@ export default function About() {
             >
               Greetings. I am Allan Ilyasov.
             </motion.p>
+          </div>
+          {/* Content Card */}
+          <div className="px-6 text-center" style={{ fontFamily: 'Inter, sans-serif' }}>
             <motion.p
-              className="text-base md:text-xl text-gray-300 leading-relaxed mb-4"
+              className="text-base md:text-xl text-black leading-relaxed mb-4"
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.5, delay: 0.7 }}
+              transition={{ duration: 0.5, delay: 0.55 }}
             >
-              I hold an M.S. in Data Science and a B.S. in Computer Science, completed through an accelerated 4+1 program. I specialize in building AI-powered applications and scalable cloud infrastructure.
-            </motion.p>
-            <motion.p
-              className="text-base md:text-xl text-gray-300 leading-relaxed mb-4"
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.5, delay: 0.85 }}
-            >
-              My expertise spans full-stack development, machine learning, and AWS cloud services. I've led the development
-              of Codify AI, an AI-powered programming tutor, and won a hackathon for innovative AI solutions.
-            </motion.p>
-            <motion.p
-              className="text-base md:text-xl text-gray-300 leading-relaxed"
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.5, delay: 1.0 }}
-            >
-              When I'm not coding, I'm contributing to Uncle Edik's Pickles, a startup I helped grow from a home-based
-              operation to a national brand.
+              Go ahead, tap my face.
             </motion.p>
           </div>
         </div>
