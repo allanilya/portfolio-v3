@@ -189,16 +189,26 @@ export default function About() {
           {/* Content Card */}
           <div className="px-6 text-center" style={{ fontFamily: 'Inter, sans-serif' }}>
             <motion.p
-              className="text-base md:text-xl text-gray-300 leading-relaxed mb-4"
+              className="text-base md:text-xl text-gray-600 leading-relaxed mb-4"
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 0.5, delay: 0.55 }}
             >
               Greetings. I am Allan Ilyasov.
-              Go ahead, Touch my face.
             </motion.p>
-
+          </div>
+          {/* Content Card */}
+          <div className="px-6 text-center" style={{ fontFamily: 'Inter, sans-serif' }}>
+            <motion.p
+              className="text-base md:text-xl text-black leading-relaxed mb-4"
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.5, delay: 0.55 }}
+            >
+              Go ahead, tap my face.
+            </motion.p>
           </div>
         </div>
       </div>
